@@ -1,55 +1,87 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Edit Pakaian: {{ $cloth->nama_pakaian }}</h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="max-w-xl bg-white p-6 shadow sm:rounded-lg">
-                
-                {{-- Peringatan jika yang login adalah Staff --}}
-                @if(request()->user()->hasRole('staff'))
-                    <div class="mb-4 p-4 bg-yellow-100 text-yellow-800 rounded-md text-sm">
-                        <strong>Mode Staff:</strong> Anda hanya diizinkan untuk mengubah jumlah Stok.
-                    </div>
-                @endif
-
-                <form method="POST" action="{{ route('clothes.update', $cloth) }}" class="space-y-6">
-                    @csrf
-                    @method('PUT')
-
-                    @php
-                        // Cek apakah user yang login adalah staff
-                        $isStaff = request()->user()->hasRole('staff');
-                    @endphp
-
-                    <div>
-                        <x-input-label for="nama_pakaian" value="Nama Pakaian" />
-                        <x-text-input id="nama_pakaian" name="nama_pakaian" type="text" class="mt-1 block w-full {{ $isStaff ? 'bg-gray-100' : '' }}" :value="old('nama_pakaian', $cloth->nama_pakaian)" :readonly="$isStaff" required />
-                    </div>
-
-                    <div>
-                        <x-input-label for="ukuran" value="Ukuran" />
-                        <x-text-input id="ukuran" name="ukuran" type="text" class="mt-1 block w-full {{ $isStaff ? 'bg-gray-100' : '' }}" :value="old('ukuran', $cloth->ukuran)" :readonly="$isStaff" required />
-                    </div>
-
-                    <div>
-                        <x-input-label for="stok" value="Stok" />
-                        {{-- Kolom stok BEBAS diubah oleh siapa saja --}}
-                        <x-text-input id="stok" name="stok" type="number" class="mt-1 block w-full" :value="old('stok', $cloth->stok)" required />
-                    </div>
-
-                    <div>
-                        <x-input-label for="harga" value="Harga" />
-                        <x-text-input id="harga" name="harga" type="number" class="mt-1 block w-full {{ $isStaff ? 'bg-gray-100' : '' }}" :value="old('harga', $cloth->harga)" :readonly="$isStaff" required />
-                    </div>
-
-                    <div class="flex items-center gap-4">
-                        <x-primary-button>Perbarui Pakaian</x-primary-button>
-                        <a href="{{ route('clothes.index') }}" class="text-sm text-gray-600 hover:underline">Batal</a>
-                    </div>
-                </form>
+@section('content')
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Edit Pakaian: {{ $cloth->nama_pakaian }}</h1>
+                </div>
             </div>
         </div>
-    </div>
-</x-app-layout>
+    </section>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-8">
+
+                    {{-- Peringatan jika yang login adalah Staff menggunakan Alert AdminLTE --}}
+                    @if(request()->user()->hasRole('staff'))
+                        <div class="alert alert-warning alert-dismissible">
+                            <h5><i class="icon fas fa-exclamation-triangle"></i> Mode Staff!</h5>
+                            Anda hanya diizinkan untuk mengubah jumlah Stok.
+                        </div>
+                    @endif
+
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <h3 class="card-title">Form Edit Pakaian</h3>
+                        </div>
+                        
+                        <form method="POST" action="{{ route('clothes.update', $cloth->id) }}">
+                            @csrf
+                            @method('PUT')
+
+                            @php
+                                // Cek apakah user yang login adalah staff
+                                $isStaff = request()->user()->hasRole('staff');
+                            @endphp
+                            
+                            <div class="card-body">
+                                
+                                <div class="form-group">
+                                    <label for="nama_pakaian">Nama Pakaian</label>
+                                    <input type="text" name="nama_pakaian" id="nama_pakaian" class="form-control @error('nama_pakaian') is-invalid @enderror" value="{{ old('nama_pakaian', $cloth->nama_pakaian) }}" {{ $isStaff ? 'readonly' : '' }} required>
+                                    @error('nama_pakaian')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ukuran">Ukuran</label>
+                                    <input type="text" name="ukuran" id="ukuran" class="form-control @error('ukuran') is-invalid @enderror" value="{{ old('ukuran', $cloth->ukuran) }}" {{ $isStaff ? 'readonly' : '' }} required>
+                                    @error('ukuran')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="stok">Stok</label>
+                                    {{-- Kolom stok BEBAS diubah oleh siapa saja --}}
+                                    <input type="number" name="stok" id="stok" class="form-control @error('stok') is-invalid @enderror" value="{{ old('stok', $cloth->stok) }}" required>
+                                    @error('stok')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="harga">Harga</label>
+                                    <input type="number" name="harga" id="harga" class="form-control @error('harga') is-invalid @enderror" value="{{ old('harga', $cloth->harga) }}" {{ $isStaff ? 'readonly' : '' }} required>
+                                    @error('harga')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-warning">Perbarui Pakaian</button>
+                                <a href="{{ route('clothes.index') }}" class="btn btn-default float-right">Batal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
