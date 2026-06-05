@@ -422,6 +422,28 @@
                                             {{__('Chat AI')}}
                                         </a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a
+                                            href="{{ route('gempa.index') }}"
+                                            class="nav-link {{ request()->routeIs('gempa.index') ? 'active' : '' }}"
+                                        >
+                                            <i
+                                                class="far fa-circle nav-icon"
+                                            ></i>
+                                            {{__('Gempa')}}
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a
+                                            href="{{ route('jadwal.index') }}"
+                                            class="nav-link {{ request()->routeIs('jadwal.index') ? 'active' : '' }}"
+                                        >
+                                            <i
+                                                class="far fa-circle nav-icon"
+                                            ></i>
+                                            {{__('Jadwal Simak')}}
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
