@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ClothController; 
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ChatController;
+
 use Illuminate\Support\Facades\Route;
 
 
@@ -27,6 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::get('users/{id}', [UserController::class, 'update'])->name('users.update');
 
     Route::resource('posts', BlogController::class);
+    
+    Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
+    Route::post('/chat/stream', [ChatController::class, 'stream'])->name('chat.stream');
 });
 
 require __DIR__.'/auth.php';

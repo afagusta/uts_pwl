@@ -411,6 +411,17 @@
                                             {{__('Passport')}}
                                         </a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a
+                                            href="{{ route('chat.index') }}"
+                                            class="nav-link {{ request()->routeIs('chat.index') ? 'active' : '' }}"
+                                        >
+                                            <i
+                                                class="far fa-circle nav-icon"
+                                            ></i>
+                                            {{__('Chat AI')}}
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
